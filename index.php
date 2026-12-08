@@ -2,7 +2,52 @@
 <?php
 declare(strict_types=1);
 
-$pageTitle = "Edu-Quest | Apprendre, progresser, réussir";
+$pageTitle = "Edu-Quest - Portail documentaire";
+
+$resources = [
+    [
+        "title" => "Littérature et romans",
+        "description" => "Découvrez des romans, des récits et des œuvres littéraires.",
+        "category" => "Livres",
+        "icon" => "📚",
+        "color" => "blue"
+    ],
+    [
+        "title" => "Sciences et découvertes",
+        "description" => "Explorez les sciences, la technologie et le monde qui nous entoure.",
+        "category" => "Documents",
+        "icon" => "🔬",
+        "color" => "green"
+    ],
+    [
+        "title" => "Histoire et géographie",
+        "description" => "Partez à la découverte des civilisations et des territoires.",
+        "category" => "Documents",
+        "icon" => "🌍",
+        "color" => "orange"
+    ],
+    [
+        "title" => "Ressources numériques",
+        "description" => "Accédez à une sélection de ressources éducatives en ligne.",
+        "category" => "Numérique",
+        "icon" => "💻",
+        "color" => "purple"
+    ],
+    [
+        "title" => "Presse et actualités",
+        "description" => "Consultez des articles et découvrez l'actualité.",
+        "category" => "Presse",
+        "icon" => "📰",
+        "color" => "yellow"
+    ],
+    [
+        "title" => "Arts et culture",
+        "description" => "Découvrez les arts, la musique et le patrimoine culturel.",
+        "category" => "Culture",
+        "icon" => "🎨",
+        "color" => "pink"
+    ]
+];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -11,16 +56,20 @@ $pageTitle = "Edu-Quest | Apprendre, progresser, réussir";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
-    <meta name="description" content="Edu-Quest : une plateforme pour accompagner les élèves et les enseignants dans leur parcours éducatif.">
+
+    <meta name="description"
+          content="Edu-Quest, votre portail documentaire et éducatif.">
 
     <style>
         :root {
-            --primary: #5367e8;
-            --primary-dark: #4052c7;
-            --background: #f7f8fc;
-            --text: #20243a;
-            --muted: #68708a;
+            --primary: #294c70;
+            --primary-dark: #1e3956;
+            --accent: #e8a943;
+            --background: #f4f6f9;
             --white: #ffffff;
+            --text: #283746;
+            --muted: #6d7b89;
+            --border: #e1e6ec;
         }
 
         * {
@@ -45,263 +94,349 @@ $pageTitle = "Edu-Quest | Apprendre, progresser, réussir";
             color: inherit;
         }
 
+        button, input {
+            font: inherit;
+        }
+
         .container {
-            width: min(1100px, 90%);
+            width: min(1150px, 92%);
             margin: auto;
         }
 
-        /* Navigation */
+        /* HEADER */
 
         header {
             background: var(--white);
-            border-bottom: 1px solid #e9eaf2;
+            border-bottom: 1px solid var(--border);
         }
 
-        nav {
-            min-height: 75px;
+        .topbar {
+            min-height: 76px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             gap: 20px;
         }
 
         .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .nav-links {
             display: flex;
             align-items: center;
-            gap: 28px;
-            list-style: none;
+            gap: 12px;
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 800;
         }
 
-        .nav-links a {
-            color: var(--muted);
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
             font-size: 14px;
-            font-weight: 600;
         }
 
-        .nav-links a:hover {
+        .header-links a {
+            color: var(--muted);
+        }
+
+        .header-links a:hover {
             color: var(--primary);
         }
 
-        .nav-button {
+        /* NAVIGATION */
+
+        .navigation {
             background: var(--primary);
-            color: white !important;
-            padding: 11px 19px;
-            border-radius: 9px;
         }
 
-        .nav-button:hover {
+        .navigation ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            display: block;
+            padding: 14px 20px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
             background: var(--primary-dark);
         }
 
-        /* Hero */
+        /* HERO */
 
         .hero {
-            padding: 95px 0;
-            background:
-                radial-gradient(circle at 85% 20%, #e2e7ff 0, transparent 30%),
-                var(--background);
-        }
-
-        .hero-content {
-            max-width: 760px;
-            margin: auto;
+            padding: 65px 20px;
             text-align: center;
-        }
-
-        .hero-label {
-            display: inline-block;
-            padding: 7px 14px;
-            margin-bottom: 22px;
-            border-radius: 30px;
-            background: #e9ecff;
-            color: var(--primary);
-            font-size: 13px;
-            font-weight: bold;
+            color: white;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(30, 57, 86, 0.96),
+                    rgba(54, 91, 126, 0.92)
+                );
         }
 
         .hero h1 {
-            font-size: clamp(36px, 6vw, 58px);
-            line-height: 1.15;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 span {
-            color: var(--primary);
+            font-size: clamp(30px, 5vw, 43px);
+            margin-bottom: 12px;
         }
 
         .hero p {
-            max-width: 620px;
-            margin: 0 auto 30px;
-            color: var(--muted);
-            font-size: 17px;
+            max-width: 650px;
+            margin: auto;
+            color: #e0e9f1;
+            font-size: 16px;
         }
 
-        .hero-buttons {
+        /* SEARCH */
+
+        .search-section {
+            margin-top: -25px;
+            position: relative;
+        }
+
+        .search-box {
+            max-width: 780px;
+            margin: auto;
+            padding: 12px;
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 14px;
+            gap: 10px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(20, 40, 60, 0.12);
         }
 
-        .button {
-            display: inline-block;
-            padding: 14px 23px;
-            border-radius: 9px;
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 23px;
+            background: var(--accent);
+            color: #26384a;
             font-weight: bold;
-            transition: 0.2s;
+            cursor: pointer;
         }
 
-        .button-primary {
-            background: var(--primary);
-            color: white;
+        .search-box button:hover {
+            background: #d9952c;
         }
 
-        .button-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
+        /* MAIN CONTENT */
 
-        .button-secondary {
-            background: white;
-            color: var(--text);
-            border: 1px solid #e0e2ed;
-        }
-
-        .button-secondary:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* Features */
-
-        .features {
-            padding: 75px 0;
-            background: white;
+        main {
+            padding: 55px 0;
         }
 
         .section-heading {
-            text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 25px;
         }
 
         .section-heading h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 25px;
         }
 
         .section-heading p {
             color: var(--muted);
+            font-size: 14px;
+            margin-top: 5px;
         }
 
-        .feature-grid {
+        /* RESOURCE CARDS */
+
+        .resource-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 20px;
         }
 
-        .feature-card {
-            padding: 28px;
-            border: 1px solid #eceef5;
-            border-radius: 15px;
+        .resource-card {
             background: white;
-            transition: 0.2s;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(30, 40, 90, 0.07);
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(30, 50, 70, 0.08);
         }
 
-        .feature-icon {
-            width: 48px;
-            height: 48px;
+        .resource-icon {
+            height: 120px;
             display: grid;
             place-items: center;
-            background: #eef0ff;
+            font-size: 43px;
+        }
+
+        .blue { background: #e3edf8; }
+        .green { background: #e4f0e7; }
+        .orange { background: #f8eadb; }
+        .purple { background: #eee8f8; }
+        .yellow { background: #f8f1d9; }
+        .pink { background: #f7e6eb; }
+
+        .resource-content {
+            padding: 20px;
+        }
+
+        .category {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #edf1f5;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .resource-content h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .resource-content p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .empty-message {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* QUICK ACCESS */
+
+        .quick-access {
+            margin-top: 65px;
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .access-card {
+            padding: 25px;
+            background: white;
+            border: 1px solid var(--border);
             border-radius: 12px;
-            font-size: 23px;
+        }
+
+        .access-card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .access-card p {
+            color: var(--muted);
+            font-size: 13px;
             margin-bottom: 18px;
         }
 
-        .feature-card h3 {
-            margin-bottom: 10px;
+        .access-card a {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 7px;
+            background: var(--primary);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        .feature-card p {
-            color: var(--muted);
-            font-size: 14px;
+        .access-card a:hover {
+            background: var(--primary-dark);
         }
 
-        /* Spaces */
-
-        .spaces {
-            padding: 75px 0;
-        }
-
-        .space-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .space-card {
-            padding: 35px;
-            background: white;
-            border: 1px solid #eceef5;
-            border-radius: 16px;
-        }
-
-        .space-card h3 {
-            font-size: 23px;
-            margin-bottom: 12px;
-        }
-
-        .space-card p {
-            color: var(--muted);
-            margin-bottom: 23px;
-        }
-
-        /* Footer */
+        /* FOOTER */
 
         footer {
+            margin-top: 30px;
             padding: 30px 0;
-            background: #20243a;
+            background: var(--primary-dark);
             color: white;
             text-align: center;
         }
 
         footer p {
-            color: #c3c7d8;
+            color: #d3dfeb;
             font-size: 13px;
         }
 
-        /* Responsive */
+        /* RESPONSIVE */
 
-        @media (max-width: 700px) {
-            nav {
-                flex-direction: column;
-                padding: 18px 0;
+        @media (max-width: 800px) {
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .nav-links {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .topbar {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .header-links {
                 justify-content: center;
                 flex-wrap: wrap;
-                gap: 16px;
             }
 
-            .hero {
-                padding: 65px 0;
+            .navigation ul {
+                justify-content: center;
             }
 
-            .feature-grid,
-            .space-grid {
+            .navigation a {
+                padding: 11px;
+                font-size: 12px;
+            }
+
+            .resource-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
             }
         }
     </style>
@@ -310,134 +445,148 @@ $pageTitle = "Edu-Quest | Apprendre, progresser, réussir";
 <body>
 
 <header>
-    <div class="container">
-        <nav aria-label="Navigation principale">
-            <a href="index.php" class="logo">Edu-Quest.</a>
+    <div class="container topbar">
 
-            <ul class="nav-links">
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#fonctionnalites">Fonctionnalités</a></li>
-                <li><a href="#espaces">Nos espaces</a></li>
-                <li>
-                    <a href="#espaces" class="nav-button">Se connecter</a>
-                </li>
-            </ul>
-        </nav>
+        <a href="index.php" class="logo">
+            <span class="logo-icon">📖</span>
+            <span>Edu-Quest</span>
+        </a>
+
+        <div class="header-links">
+            <a href="#acces">Mon espace</a>
+            <a href="data/documentalist.php">Documentaliste</a>
+        </div>
+
     </div>
+
+    <nav class="navigation" aria-label="Menu principal">
+        <div class="container">
+            <ul>
+                <li><a class="active" href="index.php">Accueil</a></li>
+                <li><a href="#catalogue">Catalogue</a></li>
+                <li><a href="#nouveautes">Nouveautés</a></li>
+                <li><a href="#ressources">Ressources numériques</a></li>
+                <li><a href="#acces">Nos espaces</a></li>
+            </ul>
+        </div>
+    </nav>
 </header>
 
-<main>
+<section class="hero">
+    <div class="container">
+        <h1>Bienvenue sur Edu-Quest</h1>
 
-    <!-- Section d'accueil -->
-    <section class="hero" id="accueil">
-        <div class="container">
-            <div class="hero-content">
+        <p>
+            Votre portail documentaire et éducatif.
+            Recherchez, explorez et découvrez de nouvelles ressources
+            pour enrichir vos connaissances.
+        </p>
+    </div>
+</section>
 
-                <span class="hero-label">
-                    Bienvenue sur Edu-Quest
-                </span>
+<section class="search-section container">
+    <form class="search-box" id="searchForm" role="search">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Que recherchez-vous ? Un livre, un auteur, un sujet..."
+            aria-label="Rechercher une ressource"
+        >
 
-                <h1>
-                    Apprendre, progresser et
-                    <span>réussir ensemble.</span>
-                </h1>
+        <button type="submit">Rechercher</button>
+    </form>
+</section>
 
+<main class="container">
+
+    <section id="catalogue">
+        <div class="section-heading">
+            <h2>Explorer les ressources</h2>
+            <p>
+                Découvrez les différentes catégories documentaires
+                disponibles sur Edu-Quest.
+            </p>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid">
+
+            <?php foreach ($resources as $resource): ?>
+                <article
+                    class="resource-card"
+                    data-search="<?= htmlspecialchars(
+                        strtolower(
+                            $resource['title'] . ' ' .
+                            $resource['description'] . ' ' .
+                            $resource['category']
+                        ),
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ) ?>"
+                >
+                    <div class="resource-icon <?= htmlspecialchars($resource['color']) ?>">
+                        <?= htmlspecialchars($resource['icon']) ?>
+                    </div>
+
+                    <div class="resource-content">
+                        <span class="category">
+                            <?= htmlspecialchars($resource['category']) ?>
+                        </span>
+
+                        <h3>
+                            <?= htmlspecialchars($resource['title']) ?>
+                        </h3>
+
+                        <p>
+                            <?= htmlspecialchars($resource['description']) ?>
+                        </p>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="empty-message" id="emptyMessage">
+            Aucun résultat trouvé. Essayez avec un autre mot-clé.
+        </div>
+    </section>
+
+    <section class="quick-access" id="acces">
+        <div class="section-heading">
+            <h2>Accéder à votre espace</h2>
+            <p>
+                Retrouvez les outils adaptés à votre profil.
+            </p>
+        </div>
+
+        <div class="access-grid">
+
+            <article class="access-card">
+                <h3>🎓 Espace élève</h3>
                 <p>
-                    Edu-Quest est une plateforme éducative conçue
-                    pour accompagner les élèves et les enseignants
-                    dans leurs activités et leur parcours scolaire.
+                    Consultez les ressources et les outils
+                    mis à disposition des élèves.
                 </p>
+                <a href="data/student.php">Accéder à l'espace</a>
+            </article>
 
-                <div class="hero-buttons">
-                    <a href="#espaces" class="button button-primary">
-                        Découvrir la plateforme
-                    </a>
+            <article class="access-card">
+                <h3>👨‍🏫 Espace enseignant</h3>
+                <p>
+                    Retrouvez les outils pédagogiques
+                    et les ressources pour les enseignants.
+                </p>
+                <a href="data/teacher.php">Accéder à l'espace</a>
+            </article>
 
-                    <a href="#fonctionnalites" class="button button-secondary">
-                        En savoir plus
-                    </a>
-                </div>
+            <article class="access-card">
+                <h3>📚 Espace documentaliste</h3>
+                <p>
+                    Gérez les ressources documentaires
+                    et les activités du portail.
+                </p>
+                <a href="data/documentalist.php">Accéder à l'espace</a>
+            </article>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Fonctionnalités -->
-    <section class="features" id="fonctionnalites">
-        <div class="container">
-
-            <div class="section-heading">
-                <h2>Une plateforme pour apprendre</h2>
-                <p>Découvrez les possibilités offertes par Edu-Quest.</p>
-            </div>
-
-            <div class="feature-grid">
-
-                <article class="feature-card">
-                    <div class="feature-icon">📚</div>
-                    <h3>Ressources éducatives</h3>
-                    <p>
-                        Retrouvez des ressources et des documents
-                        pour accompagner votre apprentissage.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🎯</div>
-                    <h3>Suivi des activités</h3>
-                    <p>
-                        Accédez aux activités et aux outils
-                        pédagogiques mis à votre disposition.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🤝</div>
-                    <h3>Collaboration</h3>
-                    <p>
-                        Un espace pensé pour faciliter les échanges
-                        entre les élèves et les enseignants.
-                    </p>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Espaces utilisateurs -->
-    <section class="spaces" id="espaces">
-        <div class="container">
-
-            <div class="section-heading">
-                <h2>Accédez à votre espace</h2>
-                <p>Choisissez votre profil pour continuer.</p>
-            </div>
-
-            <div class="space-grid">
-
-                <article class="space-card">
-                    <h3>🎓 Espace élève</h3>
-                    <p>
-                        Retrouvez vos ressources, vos activités
-                        et les outils mis à votre disposition.
-                    </p>
-                    <a href="student.php" class="button button-primary">
-                        Espace élève
-                    </a>
-                </article>
-
-                <article class="space-card">
-                    <h3>👨‍🏫 Espace enseignant</h3>
-                    <p>
-                        Accédez aux outils pédagogiques et aux
-                        fonctionnalités destinées aux enseignants.
-                    </p>
-                    <a href="teacher.php" class="button button-primary">
-                        Espace enseignant
-                    </a>
-                </article>
-
-            </div>
         </div>
     </section>
 
@@ -447,10 +596,51 @@ $pageTitle = "Edu-Quest | Apprendre, progresser, réussir";
     <div class="container">
         <p>
             &copy; <?= date('Y') ?> Edu-Quest.
-            Tous droits réservés.
+            Portail documentaire open source.
         </p>
     </div>
 </footer>
+
+<script>
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".resource-card");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    searchForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const query = searchInput.value
+            .trim()
+            .toLocaleLowerCase("fr");
+
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+            const content = card.dataset.search;
+            const matches = content.includes(query);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        emptyMessage.style.display =
+            visibleCount === 0 ? "block" : "none";
+    });
+
+    searchInput.addEventListener("input", function() {
+        if (searchInput.value.trim() === "") {
+            cards.forEach(function(card) {
+                card.style.display = "";
+            });
+
+            emptyMessage.style.display = "none";
+        }
+    });
+</script>
 
 </body>
 </html>
